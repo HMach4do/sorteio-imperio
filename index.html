@@ -306,6 +306,48 @@ input,textarea{transition:background .2s,box-shadow .2s}
 .sheet-link:hover{background:rgba(255,59,48,.12)}
 .hero .ask{font-size:15px;font-weight:500;color:rgba(255,255,255,.75)}
 @media(prefers-reduced-motion:reduce){.sheet-main{animation:none}}
+/* celular: esconder o medalhão e ajustar a faixa azul */
+@media(max-width:760px){.hero{padding:26px 22px}.hero h1{font-size:38px}.hero p{max-width:none}.stats{grid-template-columns:1fr}.btn.big{padding:16px 36px}}
+/* celular: presente acima do título e relatório em cartões */
+@media(max-width:760px){
+ .hero{display:flex;flex-direction:column}
+ .hero-deco{display:grid!important;position:relative;order:-1;right:auto;top:auto;transform:none;animation:none;width:76px;margin:0 0 16px;align-self:flex-start}
+ .hero-deco svg{width:56%;height:56%}
+ #scrReport .card{padding:18px}
+ #repInfo{font-size:14px;line-height:1.7}
+ #repInfo .badge{margin:2px 2px 0 0}
+ #scrReport table{display:block;box-shadow:none;border-radius:0;background:transparent}
+ #scrReport thead{display:none}
+ #scrReport tbody{display:flex;flex-direction:column;gap:10px}
+ #scrReport tr{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:#fff!important;border-radius:16px;padding:14px 16px;box-shadow:0 0 0 .5px rgba(60,60,67,.18),0 6px 16px -10px rgba(16,31,81,.25)}
+ #scrReport td{display:block;border:0;padding:0;font-size:14.5px}
+ #scrReport td:first-child{grid-row:span 6;align-self:start;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#edf2ff;color:#1945bd;font-weight:700;font-size:14px}
+ #scrReport td:nth-child(n+2)::before{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#8e8e93;margin-top:4px}
+ #repBody td:nth-child(2){font-weight:700;font-size:16px}
+ #repBody td:nth-child(2)::before{content:"Prêmio"}
+ #repBody td:nth-child(3)::before{content:"Ganhador(a)"}
+ #repBody td:nth-child(4)::before{content:"Cargo"}
+ #repBody td:nth-child(5)::before{content:"Horário"}
+ #repAll td:nth-child(2){font-weight:700;font-size:16px}
+ #repAll td:nth-child(2)::before{content:"Pessoa sorteada"}
+ #repAll td:nth-child(3)::before{content:"Cargo"}
+ #repAll td:nth-child(4)::before{content:"Prêmio da rodada"}
+ #repAll td:nth-child(5)::before{content:"Resultado";margin-bottom:3px}
+ #repAll td:nth-child(6)::before{content:"Horário"}
+ #scrReport td[colspan]{grid-column:1/-1;grid-row:auto;width:auto;height:auto;background:none;color:#8e8e93;font-weight:400}
+ #scrReport .no-print{display:flex;flex-direction:column;gap:8px}
+ #scrReport .no-print .btn{width:100%;justify-content:center;margin:0}
+}
+@media(max-width:760px){.hero>p{order:2}.hero-deco{order:1!important;align-self:center!important;margin:6px auto 18px!important}}
+/* celular: presente abaixo do subtítulo, maior, flutuando e interativo */
+@keyframes decoFloatM{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes decoTap{0%{transform:scale(1)}30%{transform:scale(.86) rotate(-10deg)}60%{transform:scale(1.12) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+.hero-deco{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.hero-deco.tap{animation:decoTap .6s cubic-bezier(.32,1.28,.48,1)!important}
+@media(max-width:760px){
+ .hero-deco{order:3!important;width:124px!important;margin:22px auto 4px!important;animation:decoFloatM 3.6s ease-in-out infinite!important}
+ .hero-deco.tap{animation:decoTap .6s cubic-bezier(.32,1.28,.48,1)!important}
+}
 </style>
 </head>
 <body>
@@ -676,6 +718,7 @@ function tick(){
   if(parts.length)requestAnimationFrame(tick);else cx.clearRect(0,0,cv.width,cv.height);
 }
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('inPrize').value=c.textContent;$('inPrize').focus()});
+document.querySelectorAll('.hero-deco').forEach(d=>{d.addEventListener('click',()=>{d.classList.remove('tap');void d.offsetWidth;d.classList.add('tap');tone(660,.12,'sine',.08);setTimeout(()=>tone(990,.16,'sine',.07),90);if(navigator.vibrate)navigator.vibrate(15)});d.addEventListener('animationend',e=>{if(e.animationName==='decoTap')d.classList.remove('tap')})});
 function updCount(){$('countInfo').textContent=parseList($('inList').value).length+' participantes reconhecidos'}
 $('inList').addEventListener('input',updCount);
 
