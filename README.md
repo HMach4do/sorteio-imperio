@@ -1,60 +1,42 @@
-<div align="center">
+<p align="center">
+  <img src="docs/tela-inicial.png" alt="Tela inicial do Sorteio de Prêmios" width="100%">
+</p>
 
-# 🎁 Sorteio de Prêmios
+<h1 align="center">Sorteio de Prêmios</h1>
 
-**Sorteio de prêmios ao vivo para eventos internos: monte o evento, sorteie com emoção e gere o relatório no final.**
+<p align="center">Sorteio ao vivo para eventos internos: monte o evento, sorteie e gere o relatório de ganhadores.</p>
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML">
+  <img src="https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS">
+  <img src="https://img.shields.io/badge/JavaScript-323330?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript">
+  <img src="https://img.shields.io/badge/GitHub_Pages-222222?style=flat-square&logo=githubpages&logoColor=white" alt="GitHub_Pages">
+</p>
 
-**[🔗 Ver demonstração](https://hmach4do.github.io/sorteio-imperio/)**
+<p align="center">
+<a href="https://hmach4do.github.io/sorteio-imperio/"><b>Ver demonstração</b></a> · <a href="#funcionalidades">Funcionalidades</a> · <a href="#como-rodar">Como rodar</a>
+</p>
 
-<img src="docs/sorteio.png" alt="Tela inicial do sorteio" width="90%">
+<br>
+## Sobre
 
-</div>
+Feito para as confraternizações do RH. Roda num notebook ligado ao telão, é controlado por uma pessoa só e não precisa de instalação.
 
-## 📑 Índice
-- [Sobre](#-sobre)
-- [Funcionalidades](#-funcionalidades)
-- [Como funciona](#-como-funciona)
-- [Tecnologias](#-tecnologias)
-- [Como rodar](#-como-rodar)
+## Funcionalidades
 
-## 💡 Sobre
-Feito para as confraternizações do RH: roda num notebook ligado ao telão, é controlado por uma pessoa só e não precisa de internet nem de instalação.
+- Lista de participantes colada direto da planilha (nome e cargo)
+- Sorteio animado, com modo tela cheia
+- Controle de estoque e reserva dos prêmios
+- Opção "Passou a vez" quando o ganhador não está presente
+- Relatório final de quem ganhou o quê
+- Visual responsivo, também no celular
 
-## ✨ Funcionalidades
-- 📋 Cola a lista de participantes direto da planilha (nome e cargo)
-- 🎰 Sorteio animado, com modo tela cheia para o telão
-- 📦 Controle de estoque e reserva dos prêmios
-- 🔁 Botão **"Passou a vez"** para quando o ganhador não está presente
-- 📊 Relatório completo de quem ganhou o quê
-- 📱 Visual no estilo iOS, responsivo para celular
+## Como rodar
 
-## 🔄 Como funciona
-```mermaid
-flowchart LR
-  A[Cadastrar evento<br/>e participantes] --> B[Cadastrar prêmios]
-  B --> C[Sortear ao vivo]
-  C -->|ausente| D[Passou a vez]
-  D --> C
-  C --> E[Relatório final]
-```
+Baixe o repositório e abra o `index.html` no navegador. O projeto é um único arquivo, sem dependências.
 
-## 🛠️ Tecnologias
-HTML, CSS e JavaScript puros, num único arquivo e **sem dependências**. Publicado no GitHub Pages.
+> Os nomes da demonstração são fictícios.
 
-## 🚀 Como rodar
-Baixe o repositório e abra o `index.html` no navegador. Só isso.
+<br>
 
-> ℹ️ Os nomes de participantes da demonstração são fictícios.
-
----
-
-<div align="center">
-
-Feito por **[Heleonora Machado](https://github.com/HMach4do)**
-
-</div>
+<p align="center"><sub>Desenvolvido por <a href="https://github.com/HMach4do">Heleonora Machado</a></sub></p>
